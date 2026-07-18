@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Herzlichen Glückwunsch!</title>
+    <title>Überraschung!</title>
     <style>
         body, html {
             margin: 0;
@@ -16,7 +16,25 @@
             justify-content: center;
             align-items: center;
             font-family: 'Arial', sans-serif;
+        }
+
+        #start-button {
+            z-index: 10;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            color: #fff;
+            background: linear-gradient(45deg, #ffcc00, #ff9900);
+            border: none;
+            border-radius: 50px;
             cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.6);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
         }
 
         #fireworks-canvas {
@@ -26,6 +44,7 @@
             width: 100%;
             height: 100%;
             z-index: 1;
+            display: none;
         }
 
         #message-container {
@@ -33,8 +52,8 @@
             z-index: 3;
             text-align: center;
             opacity: 0;
-            animation: fadeIn 4s forwards ease-in-out;
             padding: 20px;
+            display: none;
         }
 
         h1 {
@@ -76,7 +95,9 @@
         }
     </style>
 </head>
-<body onclick="requestFullScreen()">
+<body>
+
+    <button id="start-button" onclick="startExperience()">Klicke hier!</button>
 
     <canvas id="fireworks-canvas"></canvas>
 
@@ -86,10 +107,23 @@
     </div>
 
     <script>
-        function requestFullScreen() {
+        function startExperience() {
+            // Fullscreen
             const el = document.documentElement;
             if (el.requestFullscreen) el.requestFullscreen();
             else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+
+            // UI umstellen
+            document.getElementById('start-button').style.display = 'none';
+            document.getElementById('fireworks-canvas').style.display = 'block';
+            
+            const msg = document.getElementById('message-container');
+            msg.style.display = 'block';
+            msg.style.animation = 'fadeIn 4s forwards ease-in-out';
+
+            // Animationen starten
+            animateFireworks();
+            setInterval(createMoney, 250);
         }
 
         const canvas = document.getElementById('fireworks-canvas');
@@ -141,7 +175,7 @@
             }
         }
 
-        function animate() {
+        function animateFireworks() {
             ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             particles.forEach((p, index) => {
@@ -155,9 +189,8 @@
             if (Math.random() < 0.06) {
                 createFirework(Math.random() * canvas.width, Math.random() * canvas.height * 0.6);
             }
-            requestAnimationFrame(animate);
+            requestAnimationFrame(animateFireworks);
         }
-        animate();
 
         function createMoney() {
             const money = document.createElement('div');
@@ -168,7 +201,6 @@
             document.body.appendChild(money);
             setTimeout(() => { money.remove(); }, 6000);
         }
-        setInterval(createMoney, 250);
     </script>
 </body>
 </html>
