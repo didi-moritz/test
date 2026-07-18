@@ -29,26 +29,49 @@
 
         #message-box {
             position: relative;
-            z-index: 2;
+            z-index: 3;
             text-align: center;
             color: #fff;
-            padding: 20px;
-            background: rgba(0, 0, 0, 0.6);
-            border: 2px solid #ffcc00;
-            border-radius: 15px;
-            box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
-            max-width: 90%;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 3px solid #ffcc00;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.7);
+            max-width: 85%;
         }
 
         h1 {
-            margin: 0 0 10px 0;
-            font-size: 1.5rem;
-            color: #ffcc00;
+            margin: 0 0 15px 0;
+            font-size: 2.2rem;
+            color: #fff;
+            text-shadow: 0 0 10px #ffcc00, 0 0 20px #ffcc00;
+            animation: glitter 1.5s infinite alternate;
         }
 
         p {
-            font-size: 1.2rem;
+            font-size: 1.6rem;
             font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 0 0 5px #000;
+        }
+
+        @keyframes glitter {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .money {
+            position: absolute;
+            top: -50px;
+            font-size: 24px;
+            z-index: 2;
+            animation: rain linear infinite;
+        }
+
+        @keyframes rain {
+            from { transform: translateY(0); }
+            to { transform: translateY(105vh); }
         }
     </style>
 </head>
@@ -62,6 +85,7 @@
     </div>
 
     <script>
+        // Feuerwerk Logik
         const canvas = document.getElementById('fireworks-canvas');
         const ctx = canvas.getContext('2d');
 
@@ -128,6 +152,18 @@
             requestAnimationFrame(animate);
         }
         animate();
+
+        // Geld-Regen Logik
+        function createMoney() {
+            const money = document.createElement('div');
+            money.innerHTML = '💰';
+            money.className = 'money';
+            money.style.left = Math.random() * 100 + 'vw';
+            money.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(money);
+            setTimeout(() => { money.remove(); }, 5000);
+        }
+        setInterval(createMoney, 300);
     </script>
 </body>
 </html>
